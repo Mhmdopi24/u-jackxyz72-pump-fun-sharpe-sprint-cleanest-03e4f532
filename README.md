@@ -11,18 +11,25 @@ gains second, and never let one coin's moonshot-or-rug decide the result.
 
 ## Strategy
 
-- **Selective entries.** A coin becomes a candidate only after it proves itself:
-  enough trades, enough distinct buyers, buy-side volume dominating the recent
-  trade flow, real reserves deep enough to trade against, and a price trend that
-  is rising but not yet parabolic.
-- **Small fixed stakes.** Every position is a small slice of the 10 SOL bankroll,
-  so no single coin can move the equity curve much in either direction.
-- **Mechanical exits.** Take profit at a modest net gain, stop out at a modest net
-  loss, leave on a time stop, and leave early when the recent flow flips to
-  sell-dominated. Exits are decided from the curve's live reserves every batch.
-- **Guardrails by construction.** One buy per coin, ever; a hard cap on total
-  round trips; stakes halve when the account dips, and new entries stop entirely
-  below a deeper floor — drawdown control is part of the strategy, not an accident.
+- **One segment only.** Offline study of the dev window's 1,222 coins showed
+  confirmed momentum, mean reversion and deep-coin scalping all lose several
+  percent per round trip after curve fees. The least-bad segment is the
+  **launch burst**: a coin that pulls at least 8 distinct buyers and 3 SOL of
+  buy volume inside its first 30 seconds — bought immediately, while the burst
+  is still alive (fresh buyers in the last 10 seconds), with no single wallet
+  dominating the burst (the bundled-launch rug pattern), and never after it has
+  already run +200%.
+- **Small fixed stakes.** Every position is a small slice of the 10 SOL
+  bankroll, so no single coin can move the equity curve much either way.
+- **Mechanical exits.** A wide take-profit gives the segment's right tail room;
+  a contained stop and a 10-minute time stop recycle the slots. Stop exits
+  accept any price — riding a rug while slippage rejections pile up is how one
+  coin becomes a third of all losses.
+- **Cost discipline.** A tight buy slippage cap refuses late chases for free
+  (rejected orders pay nothing), and entries stop for good once 22 round trips
+  are done — the guardrail asks for 20, and every extra trade is pure fee drag.
+  Entries also pause after two losing round trips, and stop entirely below an
+  equity floor.
 - **Deterministic.** No clock, no environment, no randomness: every decision is a
   pure function of the replayed batches, so the two grading executions agree byte
   for byte.
